@@ -5,6 +5,11 @@ on: [push, pull_request]                   # When to start: on a code push or pu
 jobs:                                      # Group of tasks to run 
   test:                                    # Name of this task group
     runs-on: ubuntu-latest                 # Virtual Machine to run this task
+    
+    strategy:
+      matrix:
+        python-version: [3.11, 3.12]           # Python version to use in the VM. This is for testing the application with multiple Python versions.This can apply with OS as well. For example, you can test your application with multiple OS versions like ubuntu-latest, windows-latest, macos-latest, etc. 
+    
     steps:                                 # Actions to do one by one in order   
       - name: Check out repo code          # Label or name for this step
         uses: actions/checkout@v4          # Download the repo code to the VM (pull)
@@ -12,10 +17,20 @@ jobs:                                      # Group of tasks to run
       - name: Set up Python                
         uses: actions/setup-python@v5      # Install Python on the VM
         with:                              # This is the Python version setting
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version}}   # Use the Python version from the matrix defined above
+          cache: 'pip'                     # Cache pip dependencies to speed up future runs. Without cache: "pip", every new run has to go online and re-download every item on your shopping list from scratch. GitHub keeps those copies for faster integration and delivery. This is especially useful for large dependencies like TensorFlow, PyTorch, etc. 
 
       - name: Install dependencies            
         run: pip install -r requirements.txt    # Install dependencies from requirements.txt file
 
       - name: Run tests 
         run: pytest test_app.py             # Command to run your test (fails if any test fails)
+
+
+      - name: Check secret
+        env:
+          API_KEY: ${{ secrets.test_python_ci_cd }}  # Load the secret from GitHub repository secrets
+        run: |
+          if [ -n "$API_KEY" ]; then
+            echo "Secret is loaded!"
+          fi
