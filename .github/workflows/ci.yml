@@ -3,7 +3,7 @@ name: Testing CI/CD with Python CI        # Name of this automation workflow
 on: [push, pull_request]                   # When to start: on a code push or pull request to the repository
 
 jobs:                                      # Group of tasks to run 
-  test:                                    # Name of this task group
+  test:                                    # Name of this task group. This is CI. (automatically checking your code)
     runs-on: ubuntu-latest                 # Virtual Machine to run this task
     
     strategy:
@@ -34,3 +34,27 @@ jobs:                                      # Group of tasks to run
           if [ -n "$API_KEY" ]; then
             echo "Secret is loaded!"
           fi
+
+# This is CD. (automatically packaging or delivering it once those checks pass)
+  deploy:
+    needs: test                                                               # Wait until the "test" job passes
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'        # Only run on pushes to main
+    runs-on:ubuntu-latest
+    steps:
+      -name: Check out repo code
+        uses: actions/checkout@v4
+      
+      -name: Package app
+        run: |
+          mkdir dist
+          cp app.py dist/
+
+      -name: Upload build artifact
+        uses: actions/upload-artifact@v4           # Saves the output so you can download it from GitHub                                 
+        with:
+          name: python-app-package
+          path: dist/
+
+
+
+  
