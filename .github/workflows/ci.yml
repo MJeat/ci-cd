@@ -39,13 +39,13 @@ jobs:                                      # Group of tasks to run
   deploy:
     needs: test                                                               # Wait until the "test" job passes
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'        # Only run on pushes to main
-    runs-on:ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       -name: Check out repo code
         uses: actions/checkout@v4
       
       -name: Package app
-        run: |
+        run: |               # The | (pipe) tells GitHub Actions that everything indented below it is a multi-line text block—so you can run multiple shell commands in one step, one line after another, instead of squeezing them onto a single line.
           mkdir dist
           cp app.py dist/
 
