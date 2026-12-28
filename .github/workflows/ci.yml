@@ -34,10 +34,32 @@ jobs:                                      # Group of tasks to run
           if [ -n "$API_KEY" ]; then
             echo "Secret is loaded!"
           fi
+  
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.12
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run linter
+        run: ruff check .
+
+      - name: Run formatter
+        run: ruff format --check .
+
 
 # This is CD. (automatically packaging or delivering it once those checks pass)
   deploy:
-    needs: test                                                               # Wait until the "test" job passes
+    needs: [lint, test]                                                               # Wait until the "test" job passes
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'        # Only run on pushes to main
     runs-on: ubuntu-latest
     steps:
