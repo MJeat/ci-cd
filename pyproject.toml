@@ -1,0 +1,6 @@
+[tool.ruff]
+line-length = 88      # a single line character limit for readability
+
+[tool.ruff.lint]
+select = ["E", "F"]   # E = style errors, F = code bugs (like unused imports)
+ignore = ["F401"]     # Temporarily ignore "unused import" warnings
