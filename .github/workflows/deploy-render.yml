@@ -1,7 +1,8 @@
 name: Deploy to Render
 
 on:
-  workflow_dispatch:        # workflow can be triggered manually
+  workflow_dispatch:        # workflow can be triggered manually. This is for testing if the secrets are set up correctly. 
+                            # You can remove this trigger once you confirm that the workflow works as expected, in the real production.
 
 jobs:
   deploy:

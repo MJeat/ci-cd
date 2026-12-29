@@ -77,6 +77,11 @@ jobs:                                      # Group of tasks to run
           name: python-app-package
           path: dist/
 
+      - name: Deploy to Render   # Automatically, not manually as in the deploy-render.yml workflow
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}  # Render deploy hook secret
+        run: curl -f -X POST $DEPLOY_HOOK  # Trigger the deploy hook
+
 
 
   
