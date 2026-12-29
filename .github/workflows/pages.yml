@@ -2,7 +2,7 @@ name: Deploy Web to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main"]        # workflow only starts when code is pushed to main
 
 permissions:
   contents: read              # Read your repo files
@@ -13,7 +13,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     environment:
-      name: github-pages
+      name: github-pages    # Built-in env. No need to create yourself
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
