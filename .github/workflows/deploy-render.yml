@@ -1,0 +1,13 @@
+name: Deploy to Render
+
+on:
+  workflow_dispatch:        # workflow can be triggered manually
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Render Deploy
+        env:
+          DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}  # Render deploy hook secret
+        run: curl -f -X POST $DEPLOY_HOOK  # Trigger the deploy hook
