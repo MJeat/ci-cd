@@ -1,4 +1,4 @@
-name: Staging to Production Pipeline
+name: Basic Staging to Production Pipeline (Exclude CI)
 
 on:
   workflow_dispatch:  # Allows you to manually trigger the workflow from the GitHub Actions tab in your repository.
