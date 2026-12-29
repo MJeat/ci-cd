@@ -1,0 +1,32 @@
+name: Staging to Production Pipeline
+
+on:
+  workflow_dispatch:  # Allows you to manually trigger the workflow from the GitHub Actions tab in your repository.
+
+jobs:
+  deploy-staging:
+    runs-on: ubuntu-latest
+    environment: staging  # This job will run in the "staging" environment.
+    steps:
+      - name: Deploy to Staging
+        env:
+          API_KEY: ${{ secrets.ENV.API_KEY }}  # Load the secret from GitHub repository secrets
+        run: |
+          echo "Deploying to: ${{ vars.APP_MODE}}"
+          if [ -n "$API_KEY" ]; then
+            echo "Staging Secret is loaded!"
+          fi
+
+  deploy-production:
+    needs: deploy-staging  # This job will only run after the "deploy-staging" job has completed successfully.
+    runs-on: ubuntu-latest
+    environment: production  # This job will run in the "production" environment.
+    steps:
+      - name: Deploy to Production
+        env:
+          API_KEY: ${{ secrets.ENV.API_KEY }}  # Load the secret from GitHub repository secrets
+        run: |
+          echo "Deploying to: ${{ vars.APP_MODE}}"
+          if [ -n "$API_KEY" ]; then
+            echo "Production Secret is loaded!"
+          fi
